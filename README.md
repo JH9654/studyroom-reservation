@@ -84,6 +84,8 @@ npm run db:seed   # 예시 데이터 입력 (기존 데이터는 모두 지우�
 
 ## 배포 (JCloud)
 
+**서비스 주소: http://s.jedutools.io:44199**
+
 pm2 로 서버 프로세스를 관리합니다. 최초 설치 방법과 문제 해결은 [docs/06-deploy.md](docs/06-deploy.md) 에 정리했습니다.
 
 ```bash
