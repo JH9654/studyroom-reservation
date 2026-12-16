@@ -32,11 +32,33 @@
 
 ## 설치·실행
 
-(작성 예정)
+필요 환경: Node.js 18 이상 (개발: Node.js 24)
+
+```bash
+git clone https://github.com/JH9654/studyroom-reservation.git
+cd studyroom-reservation
+npm install
+cp .env.example .env      # Windows PowerShell: Copy-Item .env.example .env
+# .env 를 열어 값을 채운다 (아래 환경변수 표 참고)
+npm run db:init
+npm run db:seed
+npm start                 # http://localhost:3000
+```
+
+개발 중에는 `npm run dev` 로 실행하면 파일을 저장할 때마다 서버가 자동으로 다시 시작됩니다.
 
 ## 환경변수
 
-(작성 예정)
+| 이름 | 설명 | 예시 |
+|---|---|---|
+| `PORT` | 서버 포트 | `3000` |
+| `NODE_ENV` | 실행 환경 (`development` / `production` / `test`) | `production` |
+| `SESSION_SECRET` | 세션 쿠키 서명 비밀키. 운영 환경에서는 필수 | 임의의 긴 문자열 |
+| `DB_PATH` | SQLite DB 파일 경로 | `./data/app.db` |
+| `SEED_ADMIN_PASSWORD` | 시드 관리자 계정 비밀번호 (8자 이상) | — |
+| `SEED_STUDENT_PASSWORD` | 시드 학생 계정 비밀번호 (8자 이상) | — |
+
+비밀번호·비밀키는 저장소에 올리지 않습니다. `.env` 는 `.gitignore` 에 포함되어 있습니다.
 
 ## DB 초기화·예시 데이터
 
@@ -57,4 +79,13 @@ npm run db:seed   # 예시 데이터 입력 (기존 데이터는 모두 지우�
 
 ## 테스트 실행
 
-(작성 예정)
+```bash
+npm test
+```
+
+테스트는 실제 DB 파일을 건드리지 않고, 테스트마다 새 메모리 DB(`:memory:`)를 만들어 실행합니다.
+
+| 테스트 파일 | 검증 내용 |
+|---|---|
+| `tests/auth.signup.test.js` | 회원가입, 비밀번호 해시 저장, 이메일 중복 거절, 관리자 가입 차단, 입력 오류 |
+| `tests/auth.login.test.js` | 로그인 성공·실패, 로그아웃, 비로그인 접근 거절, DB 세션 저장 |
