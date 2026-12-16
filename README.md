@@ -40,7 +40,20 @@
 
 ## DB 초기화·예시 데이터
 
-(작성 예정)
+SQLite를 사용하므로 별도 DB 서버 설치가 필요 없습니다. DB 파일은 `.env`의 `DB_PATH`(기본 `./data/app.db`)에 만들어집니다.
+
+```bash
+npm run db:init   # 테이블 생성 (src/db/migrations/*.sql 을 순서대로 한 번씩 적용)
+npm run db:seed   # 예시 데이터 입력 (기존 데이터는 모두 지우고 다시 만듦)
+```
+
+`db:seed` 실행 전 `.env`에 `SEED_ADMIN_PASSWORD`, `SEED_STUDENT_PASSWORD`를 설정해야 합니다.
+
+| 예시 데이터 | 내용 |
+|---|---|
+| 계정 | 관리자 `admin@example.com`, 학생 `student1@example.com`, `student2@example.com` |
+| 스터디룸 | 활성 3개, 비활성 1개 |
+| 예약 | 대기·승인·취소·완료·거절 상태 예시 6건과 상태 이력 |
 
 ## 테스트 실행
 
