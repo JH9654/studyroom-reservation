@@ -25,3 +25,9 @@ stateDiagram-v2
 
 `REJECTED`, `CANCELLED`, `COMPLETED`는 **종료 상태**로, 이후 어떤 변경도 허용하지 않는다.
 허용되지 않은 전이를 요청하면 서버는 `409 Conflict`와 실패 이유를 응답한다.
+
+## 코드와의 연결
+
+- 이 표는 `src/domain/reservation-rules.js` 의 `ACTIONS` 에 그대로 옮겨져 있고, 모든 상태 변경 API는 `assertTransition()` 으로 먼저 검사한다.
+- 실제 변경은 `UPDATE ... WHERE id = ? AND status = <현재 상태>` 로 **현재 상태가 그대로일 때만** 반영한다. 같은 요청이 두 번 들어오면 두 번째는 바뀐 행이 0건이므로 거절된다.
+- `tests/reservation-rules.test.js` 가 5개 행동 × 5개 상태 = 25가지 조합을 모두 검증한다.
