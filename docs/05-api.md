@@ -77,6 +77,25 @@
 | POST | `/api/reservations/:id/reject` | 관리자 | 거절 (`reason` 필수) | R3 |
 | POST | `/api/reservations/:id/complete` | 관리자 | 이용 완료 | R5 |
 
+### 예약 에러 코드
+
+| 코드 | 상태 | 상황 | 규칙 |
+|---|---|---|---|
+| `VALIDATION_ERROR` | 400 | 필수값 누락, 형식 오류 | R1-1 |
+| `INVALID_TIME_FORMAT` | 400 | 시각 형식이 `YYYY-MM-DDTHH:mm` 이 아님 | R1-2 |
+| `NOT_30_MIN_UNIT` | 400 | 30분 단위가 아님 | R1-2 |
+| `INVALID_TIME_RANGE` | 400 | 종료 ≤ 시작 | R1-2 |
+| `DURATION_TOO_LONG` | 400 | 3시간 초과 | R1-3 |
+| `START_IN_PAST` | 400 | 지난 시각 | R1-4 |
+| `ROOM_INACTIVE` | 409 | 비활성화된 방 | R1-5, R2 |
+| `OVER_CAPACITY` | 409 | 정원 초과 | R1-5, R6 |
+| `ROOM_TIME_TAKEN` | 409 | 같은 방 승인 예약과 시간 겹침 | R1-6, R2 |
+| `DUPLICATE_RESERVATION` | 409 | 본인의 같은 시간대 예약이 이미 있음 (중복 요청 포함) | R1-7 |
+| `NOT_OWNER` | 403 | 다른 사람의 예약 | R4, R6 |
+| `INVALID_STATE_TRANSITION` | 409 | 현재 상태에서 허용되지 않는 변경 (두 번째 중복 요청 포함) | 상태 전이표 |
+| `ALREADY_STARTED` | 409 | 시작 시각이 지나 취소·승인 불가 | R2, R4 |
+| `NOT_STARTED_YET` | 409 | 시작 전이라 이용 완료 불가 | R5 |
+
 ## 요청 예시
 
 ### 예약 신청
@@ -97,5 +116,29 @@ Content-Type: application/json
 응답 `201 Created`
 
 ```json
-{ "reservation": { "id": 7, "status": "PENDING", "...": "..." } }
+{ "reservation": { "id": 7, "status": "PENDING", "statusLabel": "승인 대기", "...": "..." } }
+```
+
+### 예약 승인
+
+```http
+POST /api/reservations/7/approve
+```
+
+응답 `200 OK`: 승인된 예약과, 시간이 겹쳐 함께 자동 거절된 신청 ID 목록
+
+```json
+{ "reservation": { "id": 7, "status": "APPROVED", "...": "..." }, "autoRejectedIds": [9] }
+```
+
+### 거절된 요청 예시
+
+```http
+POST /api/reservations/7/approve      (이미 취소된 예약)
+```
+
+응답 `409 Conflict`
+
+```json
+{ "error": { "code": "INVALID_STATE_TRANSITION", "message": "'취소됨' 상태의 예약은 승인할 수 없습니다." } }
 ```
