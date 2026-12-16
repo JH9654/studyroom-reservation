@@ -3,6 +3,8 @@ node_modules/
 
 # 환경변수 (비밀정보는 저장소에 올리지 않음)
 .env
+# 배포 테스트 계정 등 로컬에만 두는 파일
+*.local.txt
 
 # SQLite DB 파일
 data/*.db
