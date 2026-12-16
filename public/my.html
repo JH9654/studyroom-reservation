@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스터디룸 예약 - 내 예약</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="page-head">
+      <h1>내 예약</h1>
+      <p class="muted">승인 대기 중에는 내용을 수정할 수 있고, 시작 시각 전까지 취소할 수 있습니다.</p>
+    </div>
+
+    <div class="tabs" id="status-tabs">
+      <button type="button" class="active" data-status="">전체</button>
+      <button type="button" data-status="PENDING">승인 대기</button>
+      <button type="button" data-status="APPROVED">승인됨</button>
+      <button type="button" data-status="COMPLETED">이용 완료</button>
+      <button type="button" data-status="REJECTED">거절됨</button>
+      <button type="button" data-status="CANCELLED">취소됨</button>
+    </div>
+
+    <div id="reservation-list"></div>
+  </main>
+
+  <dialog id="edit-dialog">
+    <form id="edit-form" novalidate>
+      <h2>예약 수정</h2>
+      <p class="muted" id="edit-info"></p>
+      <div class="field">
+        <label for="edit-purpose">사용 목적</label>
+        <input id="edit-purpose" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="edit-headcount">인원</label>
+        <input id="edit-headcount" type="number" min="1">
+      </div>
+      <div id="edit-msg" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" data-close>닫기</button>
+        <button type="submit" class="btn-primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/my.js"></script>
+</body>
+</html>
