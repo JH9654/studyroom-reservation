@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스터디룸 예약 - 로그인</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="page-head" style="text-align:center">
+      <h1>학과 스터디룸 예약</h1>
+      <p class="muted">스터디룸을 시간 단위로 신청하고 승인 결과를 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="active" data-tab="login">로그인</button>
+        <button type="button" data-tab="signup">회원가입</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">이메일</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">비밀번호</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <button type="submit" class="btn-primary btn-block">로그인</button>
+        </div>
+      </form>
+
+      <form id="signup-form" novalidate hidden>
+        <div class="field">
+          <label for="signup-name">이름</label>
+          <input id="signup-name" name="name" maxlength="30" required>
+        </div>
+        <div class="field">
+          <label for="signup-email">이메일</label>
+          <input id="signup-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="signup-password">비밀번호 <span class="muted">(8자 이상)</span></label>
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="field">
+          <button type="submit" class="btn-primary btn-block">가입하고 시작하기</button>
+        </div>
+        <p class="muted">회원가입은 학생 계정으로만 가능합니다.</p>
+      </form>
+
+      <div id="auth-msg" hidden></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
