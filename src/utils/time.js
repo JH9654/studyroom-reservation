@@ -19,4 +19,11 @@ function addMinutes(kstString, minutes) {
   return new Date(ms).toISOString().slice(0, 16);
 }
 
-module.exports = { toKstString, nowKst, addMinutes };
+/** 'YYYY-MM-DD' 형식이면서 실제로 존재하는 날짜인지 (2026-02-30 은 거짓) */
+function isValidDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const ms = Date.parse(`${value}T00:00:00Z`);
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === value;
+}
+
+module.exports = { toKstString, nowKst, addMinutes, isValidDate };
