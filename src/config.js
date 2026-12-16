@@ -6,6 +6,8 @@ const config = {
   env: process.env.NODE_ENV || 'development',
   sessionSecret: process.env.SESSION_SECRET || 'dev-only-secret',
   dbPath: process.env.DB_PATH || './data/app.db',
+  // bcrypt 해시 강도. 테스트에서는 속도를 위해 낮춘다.
+  bcryptRounds: process.env.NODE_ENV === 'test' ? 4 : 10,
 };
 
 // 운영 환경에서 기본 비밀키를 쓰면 세션 위조가 가능하므로 실행을 막는다.
