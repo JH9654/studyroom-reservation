@@ -92,3 +92,9 @@ npm test
 | `tests/rooms.admin.test.js` | 스터디룸 등록·수정, 학생의 관리자 기능 접근 거절, 이름 중복, 정원 축소 제한 |
 | `tests/rooms.deactivate.test.js` | 비활성화 시 대기 신청 자동 거절, 승인 예약이 있으면 거절, **중간 실패 시 전체 롤백** |
 | `tests/rooms.schedule.test.js` | 날짜별 예약 현황, 다른 학생 정보 숨김, 날짜 형식 오류 |
+| `tests/reservation-rules.test.js` | 상태 전이표 전체 조합, 시간 규칙, 시간 겹침 판단 (단위 테스트) |
+| `tests/reservations.create.test.js` | 신청 규칙 R1-1 ~ R1-7, **같은 신청 동시 2회 전송 시 1건만 저장** |
+| `tests/reservations.cancel.test.js` | 본인만 취소, 시작 후 취소 불가, 종료 상태 변경 불가, 중복 취소 |
+| `tests/reservations.approve.test.js` | 관리자만 승인, 겹치는 신청 자동 거절, **자동 거절 중 실패 시 승인까지 롤백** |
+| `tests/reservations.reject-complete.test.js` | 거절 사유 필수, 이용 완료 조건, 완료 후 변경 불가 |
+| `tests/reservations.view-update.test.js` | 내 예약·전체 목록 권한, 상세 접근 제한, 승인 대기 중에만 수정 |
