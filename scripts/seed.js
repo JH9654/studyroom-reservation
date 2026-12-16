@@ -68,6 +68,10 @@ const seed = db.transaction(() => {
     [s2, roomC, day(2, '09:00'), day(2, '10:00'), '토익 스터디', 2, ['PENDING', 'CANCELLED']],
     [s1, roomB, day(-1, '10:00'), day(-1, '12:00'), '자료구조 복습', 6, ['PENDING', 'APPROVED', 'COMPLETED']],
     [s2, roomA, day(-2, '15:00'), day(-2, '17:00'), '동아리 회의', 6, ['PENDING', 'REJECTED']],
+    // 시연용: 위의 '캡스톤 회의'(13:00~15:00)와 시간이 겹치는 대기 신청 → 하나를 승인하면 다른 하나는 자동 거절
+    [s1, roomA, day(1, '12:00'), day(1, '13:30'), '프로젝트 회의', 3, ['PENDING']],
+    // 시연용: 이미 시작된 승인 예약 → 관리자가 '이용 완료' 처리
+    [s2, roomC, day(-1, '15:00'), day(-1, '17:00'), '면접 스터디', 3, ['PENDING', 'APPROVED']],
   ];
 
   for (const [userId, roomId, start, end, purpose, headcount, flow] of samples) {
