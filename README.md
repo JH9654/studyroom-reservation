@@ -89,3 +89,6 @@ npm test
 |---|---|
 | `tests/auth.signup.test.js` | 회원가입, 비밀번호 해시 저장, 이메일 중복 거절, 관리자 가입 차단, 입력 오류 |
 | `tests/auth.login.test.js` | 로그인 성공·실패, 로그아웃, 비로그인 접근 거절, DB 세션 저장 |
+| `tests/rooms.admin.test.js` | 스터디룸 등록·수정, 학생의 관리자 기능 접근 거절, 이름 중복, 정원 축소 제한 |
+| `tests/rooms.deactivate.test.js` | 비활성화 시 대기 신청 자동 거절, 승인 예약이 있으면 거절, **중간 실패 시 전체 롤백** |
+| `tests/rooms.schedule.test.js` | 날짜별 예약 현황, 다른 학생 정보 숨김, 날짜 형식 오류 |
