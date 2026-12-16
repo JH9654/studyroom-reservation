@@ -10,6 +10,12 @@
     "db:seed": "node scripts/seed.js",
     "test": "jest --runInBand"
   },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  },
   "engines": {
     "node": ">=18"
   },
