@@ -7,6 +7,7 @@ const { SqliteSessionStore, ONE_DAY_MS } = require('./db/session-store');
 const { loadUser } = require('./middlewares/auth');
 const { apiNotFound, errorHandler } = require('./middlewares/error-handler');
 const authRouter = require('./routes/auth');
+const roomsRouter = require('./routes/rooms');
 
 function createApp({ db }) {
   const app = express();
@@ -33,6 +34,7 @@ function createApp({ db }) {
   app.get('/api/health', (req, res) => res.json({ ok: true }));
 
   app.use('/api/auth', authRouter);
+  app.use('/api/rooms', roomsRouter);
   app.use('/api', apiNotFound);
 
   // 화면 파일 (public 폴더)
