@@ -26,4 +26,16 @@ function isValidDate(value) {
   return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === value;
 }
 
-module.exports = { toKstString, nowKst, addMinutes, isValidDate };
+/** 'YYYY-MM-DDTHH:mm' 형식이면서 실제로 존재하는 시각인지 */
+function isValidDateTime(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return false;
+  const ms = Date.parse(`${value}:00Z`);
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 16) === value;
+}
+
+/** 두 시각 사이의 분 (to - from) */
+function diffMinutes(from, to) {
+  return (Date.parse(`${to}:00Z`) - Date.parse(`${from}:00Z`)) / 60000;
+}
+
+module.exports = { toKstString, nowKst, addMinutes, isValidDate, isValidDateTime, diffMinutes };
