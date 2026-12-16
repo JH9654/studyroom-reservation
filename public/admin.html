@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스터디룸 예약 - 관리자</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="page-head">
+      <h1>관리자</h1>
+      <p class="muted">신청을 승인하면 같은 방·겹치는 시간의 다른 신청은 자동으로 거절됩니다.</p>
+    </div>
+
+    <div class="tabs" id="admin-tabs">
+      <button type="button" class="active" data-tab="pending">승인 대기 <span id="pending-count"></span></button>
+      <button type="button" data-tab="all">전체 예약</button>
+      <button type="button" data-tab="rooms">스터디룸 관리</button>
+    </div>
+
+    <!-- 승인 대기 -->
+    <section data-panel="pending">
+      <div id="pending-list"></div>
+    </section>
+
+    <!-- 전체 예약 -->
+    <section data-panel="all" hidden>
+      <div class="row" style="margin-bottom:14px">
+        <select id="filter-status" style="width:160px">
+          <option value="">모든 상태</option>
+          <option value="PENDING">승인 대기</option>
+          <option value="APPROVED">승인됨</option>
+          <option value="COMPLETED">이용 완료</option>
+          <option value="REJECTED">거절됨</option>
+          <option value="CANCELLED">취소됨</option>
+        </select>
+        <select id="filter-room" style="width:200px">
+          <option value="">모든 스터디룸</option>
+        </select>
+      </div>
+      <div id="all-list"></div>
+    </section>
+
+    <!-- 스터디룸 관리 -->
+    <section data-panel="rooms" hidden>
+      <div class="grid-2">
+        <form id="room-create-form" class="card" novalidate>
+          <h2>스터디룸 등록</h2>
+          <div class="field">
+            <label for="new-name">이름</label>
+            <input id="new-name" maxlength="50">
+          </div>
+          <div class="field">
+            <label for="new-location">위치</label>
+            <input id="new-location" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="new-capacity">정원</label>
+            <input id="new-capacity" type="number" min="1" value="4">
+          </div>
+          <div class="field">
+            <button type="submit" class="btn-primary btn-block">등록</button>
+          </div>
+          <div id="room-create-msg" hidden></div>
+        </form>
+        <div class="card">
+          <table>
+            <thead><tr><th>이름</th><th>위치</th><th>정원</th><th>상태</th><th></th></tr></thead>
+            <tbody id="room-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reject-dialog">
+    <form id="reject-form" novalidate>
+      <h2>신청 거절</h2>
+      <p class="muted" id="reject-info"></p>
+      <div class="field">
+        <label for="reject-reason">거절 사유 <span class="muted">(학생에게 표시됩니다)</span></label>
+        <textarea id="reject-reason" maxlength="200"></textarea>
+      </div>
+      <div id="reject-msg" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" data-close>닫기</button>
+        <button type="submit" class="btn-danger">거절</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="room-edit-dialog">
+    <form id="room-edit-form" novalidate>
+      <h2>스터디룸 수정</h2>
+      <div class="field">
+        <label for="edit-name">이름</label>
+        <input id="edit-name" maxlength="50">
+      </div>
+      <div class="field">
+        <label for="edit-location">위치</label>
+        <input id="edit-location" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="edit-capacity">정원</label>
+        <input id="edit-capacity" type="number" min="1">
+      </div>
+      <div id="room-edit-msg" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" data-close>닫기</button>
+        <button type="submit" class="btn-primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-rooms.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
