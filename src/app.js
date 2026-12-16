@@ -1,0 +1,45 @@
+// Express 앱 구성. DB를 인자로 받아, 테스트에서는 메모리 DB를 넣어 쓸 수 있다.
+const path = require('path');
+const express = require('express');
+const session = require('express-session');
+const config = require('./config');
+const { SqliteSessionStore, ONE_DAY_MS } = require('./db/session-store');
+const { loadUser } = require('./middlewares/auth');
+const { apiNotFound, errorHandler } = require('./middlewares/error-handler');
+const authRouter = require('./routes/auth');
+
+function createApp({ db }) {
+  const app = express();
+  app.locals.db = db;
+
+  app.use(express.json({ limit: '100kb' }));
+  app.use(
+    session({
+      name: 'sid',
+      secret: config.sessionSecret,
+      store: new SqliteSessionStore(db),
+      resave: false,
+      saveUninitialized: false, // 로그인 전에는 세션을 만들지 않는다
+      cookie: {
+        httpOnly: true, // 브라우저 스크립트에서 쿠키를 읽을 수 없게
+        sameSite: 'lax', // 다른 사이트에서 보낸 요청에는 쿠키를 붙이지 않게
+        maxAge: ONE_DAY_MS,
+      },
+    }),
+  );
+  app.use(loadUser);
+
+  // 배포 후 서버가 살아 있는지 확인하는 용도
+  app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+  app.use('/api/auth', authRouter);
+  app.use('/api', apiNotFound);
+
+  // 화면 파일 (public 폴더)
+  app.use(express.static(path.join(__dirname, '..', 'public')));
+
+  app.use(errorHandler);
+  return app;
+}
+
+module.exports = { createApp };
