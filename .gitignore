@@ -1,0 +1,25 @@
+# 의존성
+node_modules/
+
+# 환경변수 (비밀정보는 저장소에 올리지 않음)
+.env
+
+# SQLite DB 파일
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# 테스트 커버리지
+coverage/
+
+# 로그
+logs/
+*.log
+npm-debug.log*
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
