@@ -163,5 +163,5 @@ dialog::backdrop { background: rgba(15, 20, 30, 0.45); }
 .history li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
 
 /* ---------- 로그인 ---------- */
-.auth-wrap { max-width: 400px; margin: 60px auto; }
+.auth-wrap { max-width: 432px; margin: 60px auto; padding: 0 16px; } /* 휴대폰 화면에서 좌우 여백 */
 .auth-wrap .card { padding: 28px; }
