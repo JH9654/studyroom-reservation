@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스터디룸 예약 - 예약하기</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="page-head">
+      <h1>스터디룸 예약하기</h1>
+      <p class="muted">방과 날짜를 고르고, 비어 있는 시간을 눌러 신청하세요. 관리자가 승인하면 예약이 확정됩니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <section>
+        <h2>스터디룸</h2>
+        <div id="room-list"></div>
+      </section>
+
+      <section class="card" id="room-panel" hidden>
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 id="room-title" style="margin:0"></h2>
+            <div class="muted" id="room-meta"></div>
+          </div>
+          <div style="width:170px">
+            <label for="date">날짜</label>
+            <input id="date" type="date">
+          </div>
+        </div>
+
+        <div class="legend">
+          <span class="l-free">비어 있음</span>
+          <span class="l-pending">다른 신청 대기 중</span>
+          <span class="l-taken">예약 확정</span>
+          <span class="l-mine">내 예약</span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+
+        <form id="reserve-form" novalidate>
+          <h2>예약 신청</h2>
+          <div class="field-row">
+            <div>
+              <label for="start-time">시작 시각</label>
+              <select id="start-time"></select>
+            </div>
+            <div>
+              <label for="duration">이용 시간</label>
+              <select id="duration">
+                <option value="30">30분</option>
+                <option value="60">1시간</option>
+                <option value="90">1시간 30분</option>
+                <option value="120" selected>2시간</option>
+                <option value="150">2시간 30분</option>
+                <option value="180">3시간</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row field">
+            <div>
+              <label for="headcount">인원</label>
+              <input id="headcount" type="number" min="1" value="2">
+            </div>
+            <div>
+              <label>종료 시각</label>
+              <input id="end-preview" disabled>
+            </div>
+          </div>
+          <div class="field">
+            <label for="purpose">사용 목적</label>
+            <input id="purpose" maxlength="100" placeholder="예: 알고리즘 스터디">
+          </div>
+          <div class="field">
+            <button type="submit" class="btn-primary btn-block">신청하기</button>
+          </div>
+          <div id="reserve-msg" hidden></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/rooms.js"></script>
+</body>
+</html>
