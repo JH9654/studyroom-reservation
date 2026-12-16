@@ -1,0 +1,27 @@
+# 03. 예약 상태 전이도
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING: 학생 신청 (R1)
+    PENDING --> APPROVED: 관리자 승인 (R2)
+    PENDING --> REJECTED: 관리자 거절 (R3) / 다른 예약 승인으로 자동 거절
+    PENDING --> CANCELLED: 본인 취소 (R4)
+    APPROVED --> CANCELLED: 본인 취소, 시작 전 (R4)
+    APPROVED --> COMPLETED: 관리자 이용 완료 (R5)
+    REJECTED --> [*]
+    CANCELLED --> [*]
+    COMPLETED --> [*]
+```
+
+## 허용 전이 표
+
+| 현재 상태 \ 행동 | 승인 | 거절 | 취소 | 이용 완료 | 수정 |
+|---|---|---|---|---|---|
+| PENDING | ✅ 관리자 | ✅ 관리자 | ✅ 본인 | ❌ | ✅ 본인 |
+| APPROVED | ❌ | ❌ | ✅ 본인(시작 전) | ✅ 관리자(시작 후) | ❌ |
+| REJECTED | ❌ | ❌ | ❌ | ❌ | ❌ |
+| CANCELLED | ❌ | ❌ | ❌ | ❌ | ❌ |
+| COMPLETED | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+`REJECTED`, `CANCELLED`, `COMPLETED`는 **종료 상태**로, 이후 어떤 변경도 허용하지 않는다.
+허용되지 않은 전이를 요청하면 서버는 `409 Conflict`와 실패 이유를 응답한다.
