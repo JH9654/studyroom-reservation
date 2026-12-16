@@ -39,6 +39,30 @@
 | POST | `/api/rooms/:id/deactivate` | 관리자 | 비활성화 (규칙 S3) |
 | POST | `/api/rooms/:id/activate` | 관리자 | 다시 활성화 |
 
+### 스터디룸 에러 코드
+
+| 코드 | 상태 | 상황 |
+|---|---|---|
+| `ROOM_NOT_FOUND` | 404 | 없는 스터디룸 |
+| `ROOM_NAME_TAKEN` | 409 | 이름 중복 (S1, S2) |
+| `CAPACITY_BELOW_RESERVATION` | 409 | 진행 중 예약 인원보다 정원을 줄이려 함 (S2) |
+| `ROOM_HAS_APPROVED_RESERVATIONS` | 409 | 남은 승인 예약이 있어 비활성화 불가 (S3) |
+| `ROOM_ALREADY_INACTIVE` / `ROOM_ALREADY_ACTIVE` | 409 | 이미 해당 상태 |
+
+### 예약 현황 응답 예시
+
+학생에게는 다른 사람의 이름을 숨기고 `mine`(내 예약 여부)만 보여준다. 관리자 응답에는 `userName`이 추가된다.
+
+```json
+{
+  "date": "2026-12-20",
+  "schedule": [
+    { "id": 3, "startAt": "2026-12-20T09:00", "endAt": "2026-12-20T10:00", "status": "APPROVED", "mine": true },
+    { "id": 5, "startAt": "2026-12-20T13:00", "endAt": "2026-12-20T15:00", "status": "PENDING", "mine": false }
+  ]
+}
+```
+
 ## 예약
 
 | 메서드 | 경로 | 권한 | 설명 | 규칙 |
