@@ -36,7 +36,7 @@
 
 ## 설치·실행
 
-필요 환경: Node.js 18 이상 (개발: Node.js 24)
+필요 환경: Node.js 22 이상 (better-sqlite3 요구사항. 개발: Node.js 24, 배포: Node.js 22)
 
 ```bash
 git clone https://github.com/JH9654/studyroom-reservation.git
