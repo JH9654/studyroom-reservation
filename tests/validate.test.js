@@ -61,3 +61,37 @@ describe('optionalString', () => {
     expectValidationError(() => optionalString({ memo: '' }, 'memo', '메모'));
   });
 });
+
+describe('requireInt', () => {
+  test('정수와 숫자 문자열을 허용한다', () => {
+    expect(requireInt({ n: 4 }, 'n', '인원')).toBe(4);
+    expect(requireInt({ n: ' 4 ' }, 'n', '인원')).toBe(4);
+  });
+
+  test.each([
+    ['소수', 4.5],
+    ['소수 문자열', '4.5'],
+    ['빈 문자열', ''],
+    ['문자', 'abc'],
+    ['불리언', true],
+    ['없음', undefined],
+  ])('%s → 정수 오류', (_, n) => {
+    expectValidationError(() => requireInt({ n }, 'n', '인원'), '정수로 입력해주세요');
+  });
+
+  test('범위를 벗어나면 오류, 경계값은 허용', () => {
+    expectValidationError(() => requireInt({ n: 0 }, 'n', '인원', { min: 1 }), '1 이상');
+    expectValidationError(() => requireInt({ n: 51 }, 'n', '정원', { max: 50 }), '50 이하');
+    expect(requireInt({ n: 1 }, 'n', '인원', { min: 1, max: 50 })).toBe(1);
+    expect(requireInt({ n: 50 }, 'n', '인원', { min: 1, max: 50 })).toBe(50);
+  });
+});
+
+describe('optionalInt', () => {
+  test('값이 없으면 undefined, 있으면 검사', () => {
+    expect(optionalInt({}, 'n', '인원')).toBeUndefined();
+    expect(optionalInt({ n: null }, 'n', '인원')).toBeUndefined();
+    expect(optionalInt({ n: '3' }, 'n', '인원')).toBe(3);
+    expectValidationError(() => optionalInt({ n: 'x' }, 'n', '인원'));
+  });
+});
