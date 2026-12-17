@@ -78,6 +78,7 @@ textarea { resize: vertical; min-height: 70px; }
 
 /* ---------- 버튼 ---------- */
 button, .btn {
+  display: inline-block; text-decoration: none;
   font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px;
   border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer;
 }

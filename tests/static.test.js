@@ -20,3 +20,20 @@ describe('화면 파일', () => {
     expect(res.headers['content-type']).toContain('image/svg+xml');
   });
 });
+
+describe('없는 주소', () => {
+  test('화면 주소는 404 안내 페이지(HTML)', async () => {
+    const { app } = createTestContext();
+    const res = await request(app).get('/no-such-page.html');
+    expect(res.status).toBe(404);
+    expect(res.headers['content-type']).toContain('text/html');
+    expect(res.text).toContain('페이지를 찾을 수 없습니다');
+  });
+
+  test('API 주소는 그대로 JSON 404', async () => {
+    const { app } = createTestContext();
+    const res = await request(app).get('/api/no-such-api');
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('NOT_FOUND');
+  });
+});

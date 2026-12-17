@@ -59,6 +59,8 @@ function createApp({ db, loginLimiter = createLoginLimiter() }) {
 
   // 화면 파일 (public 폴더)
   app.use(express.static(path.join(__dirname, '..', 'public')));
+  // 없는 화면 주소는 안내 페이지로 (API 404 는 위에서 JSON 으로 처리)
+  app.use((req, res) => res.status(404).sendFile(path.join(__dirname, '..', 'public', '404.html')));
 
   app.use(errorHandler);
   return app;
