@@ -26,6 +26,14 @@
 | POST | `/api/auth/login` | 누구나 | 로그인 |
 | POST | `/api/auth/logout` | 로그인 | 로그아웃 |
 | GET | `/api/auth/me` | 로그인 | 내 정보 |
+| PATCH | `/api/auth/password` | 로그인 | 비밀번호 변경 `{ currentPassword, newPassword }` (다른 기기 로그인 해제) |
+
+| 상황 | 상태 | 코드 |
+|---|---|---|
+| 이메일·비밀번호 불일치 | 401 | `INVALID_CREDENTIALS` |
+| 같은 IP·이메일로 10분 안에 5번 실패 | 429 | `TOO_MANY_ATTEMPTS` (남은 시간 안내) |
+| 현재 비밀번호 불일치 | 400 | `WRONG_CURRENT_PASSWORD` |
+| 새 비밀번호가 현재와 같음 | 400 | `SAME_PASSWORD` |
 
 ## 스터디룸
 
