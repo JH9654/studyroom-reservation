@@ -5,6 +5,7 @@ const session = require('express-session');
 const config = require('./config');
 const { SqliteSessionStore, ONE_DAY_MS } = require('./db/session-store');
 const { loadUser } = require('./middlewares/auth');
+const { securityHeaders } = require('./middlewares/security-headers');
 const { apiNotFound, errorHandler } = require('./middlewares/error-handler');
 const authRouter = require('./routes/auth');
 const roomsRouter = require('./routes/rooms');
@@ -16,6 +17,8 @@ function createApp({ db }) {
   // server.js 에서 만료 세션을 주기적으로 정리할 수 있도록 노출한다.
   app.locals.sessionStore = new SqliteSessionStore(db);
 
+  app.disable('x-powered-by'); // 서버 종류(Express)를 응답 헤더로 알리지 않는다
+  app.use(securityHeaders);
   app.use(express.json({ limit: '100kb' }));
   app.use(
     session({
