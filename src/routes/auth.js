@@ -2,7 +2,7 @@
 const express = require('express');
 const { requireString, requireEmail } = require('../utils/validate');
 const { requireLogin } = require('../middlewares/auth');
-const { signup, login } = require('../services/user-service');
+const { signup, login, changePassword } = require('../services/user-service');
 const { limiterKey } = require('../middlewares/login-limiter');
 
 const router = express.Router();
@@ -60,6 +60,20 @@ router.post('/logout', requireLogin, (req, res, next) => {
 
 router.get('/me', requireLogin, (req, res) => {
   res.json({ user: req.user });
+});
+
+// 비밀번호 변경: 현재 비밀번호 확인 후 변경, 다른 기기의 로그인은 끊는다.
+router.patch('/password', requireLogin, async (req, res) => {
+  const currentPassword = requireString(req.body, 'currentPassword', '현재 비밀번호', { trim: false, max: 72 });
+  const newPassword = requireString(req.body, 'newPassword', '새 비밀번호', { min: 8, max: 72, trim: false });
+
+  await changePassword(req.app.locals.db, {
+    userId: req.user.id,
+    currentPassword,
+    newPassword,
+    keepSessionId: req.sessionID,
+  });
+  res.json({ ok: true });
 });
 
 module.exports = router;

@@ -1,7 +1,7 @@
 // 회원가입·로그인 업무 로직
 const bcrypt = require('bcrypt');
 const config = require('../config');
-const { conflict, unauthorized } = require('../errors');
+const { badRequest, conflict, unauthorized } = require('../errors');
 
 // 없는 이메일로 로그인할 때도 bcrypt 비교를 한 번 수행해,
 // 응답 시간 차이로 가입 여부를 알아낼 수 없게 한다.
@@ -50,4 +50,27 @@ async function login(db, { email, password }) {
   return toPublicUser(row);
 }
 
-module.exports = { signup, login, findUserById, toPublicUser };
+/**
+ * 비밀번호 변경 (U4): 현재 비밀번호를 확인한 뒤 새 해시로 바꾸고,
+ * 지금 쓰는 세션을 제외한 같은 사용자의 다른 로그인 세션을 모두 끊는다.
+ * (비밀번호가 유출돼 바꾸는 경우, 다른 기기에 남은 로그인도 막기 위해서)
+ */
+async function changePassword(db, { userId, currentPassword, newPassword, keepSessionId }) {
+  const row = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(userId);
+  if (!row || !(await bcrypt.compare(currentPassword, row.password_hash))) {
+    throw badRequest('WRONG_CURRENT_PASSWORD', '현재 비밀번호가 올바르지 않습니다.');
+  }
+  if (currentPassword === newPassword) {
+    throw badRequest('SAME_PASSWORD', '새 비밀번호가 현재 비밀번호와 같습니다.');
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, config.bcryptRounds);
+  db.transaction(() => {
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(passwordHash, userId);
+    db.prepare(
+      "DELETE FROM sessions WHERE json_extract(data, '$.userId') = ? AND sid <> ?",
+    ).run(userId, keepSessionId);
+  })();
+}
+
+module.exports = { signup, login, changePassword, findUserById, toPublicUser };
