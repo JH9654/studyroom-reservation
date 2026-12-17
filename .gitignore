@@ -26,3 +26,4 @@ Thumbs.db
 .vscode/
 .idea/
 docs/report.html
+*.local.md

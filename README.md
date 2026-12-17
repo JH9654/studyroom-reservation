@@ -31,8 +31,7 @@
 - [API 명세](docs/05-api.md)
 - [JCloud 배포](docs/06-deploy.md)
 - [테스트 시나리오와 결과](docs/07-test-scenarios.md)
-- [데모 영상 대본](docs/08-demo-script.md)
-- [제출 체크리스트](docs/09-submission-checklist.md)
+- [제출 체크리스트](docs/08-submission-checklist.md)
 - [보고서 PDF](docs/report.pdf)
 
 ## 설치·실행
