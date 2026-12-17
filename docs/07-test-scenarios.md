@@ -24,7 +24,7 @@ npm run test:coverage    # 커버리지 포함
 | ID | 준비 상태 | 수행 동작 | 예상 결과 | 실제 결과 | 근거 |
 |---|---|---|---|---|---|
 | N-1 | 가입하지 않은 사용자 | 이메일·비밀번호(8자 이상)·이름으로 회원가입 | 201, 학생으로 생성되고 바로 로그인, 비밀번호는 bcrypt 해시로 저장 | 통과 | `auth.signup.test.js` |
-| N-2 | 학생 로그인, 활성 방(정원 6) | 내일 10:00~12:00, 4명 예약 신청 | 201, `PENDING` 저장, 이력 1건(신청) | 통과 | `reservations.create.test.js` |
+| N-2 | 학생 로그인, 활성 방(정원 6) | 내일 10:00–12:00, 4명 예약 신청 | 201, `PENDING` 저장, 이력 1건(신청) | 통과 | `reservations.create.test.js` |
 | N-3 | `PENDING` 예약 | 관리자가 승인 | `APPROVED`, 이력에 `PENDING → APPROVED` | 통과 | `reservations.approve.test.js` |
 | N-4 | 시작 시각이 지난 `APPROVED` 예약 | 관리자가 이용 완료 처리 | `COMPLETED` | 통과 | `reservations.reject-complete.test.js` |
 | N-5 | 본인의 `PENDING` 예약 | 목적·인원 수정 후 다시 조회 | 수정한 값이 유지됨 (새로고침 후에도 반영) | 통과 | `reservations.view-update.test.js` |
@@ -51,8 +51,8 @@ npm run test:coverage    # 커버리지 포함
 | V-2 | 학생 로그인 | 10:10 시작 / 종료가 시작보다 빠름 / 3시간 30분 / 어제 시각 | 400 `NOT_30_MIN_UNIT` / `INVALID_TIME_RANGE` / `DURATION_TOO_LONG` / `START_IN_PAST` | 통과 | `reservations.create`, `reservation-rules` |
 | V-3 | 정원 6인 방 | 7명으로 신청·수정 | 409 `OVER_CAPACITY` | 통과 | `reservations.create`, `reservations.view-update` |
 | V-4 | 비활성화된 방 | 예약 신청 / 해당 방 신청 승인 | 409 `ROOM_INACTIVE` | 통과 | `reservations.create`, `reservations.approve` |
-| V-5 | 같은 방 10~12시 `APPROVED` | 11~13시 신청 | 409 `ROOM_TIME_TAKEN` | 통과 | `reservations.create.test.js` |
-| V-6 | 같은 방 08~10시 `APPROVED` | 10~12시 신청 (끝과 시작이 맞닿음) | 201 (겹침으로 보지 않음) | 통과 | `reservations.create.test.js` |
+| V-5 | 같은 방 10–12시 `APPROVED` | 11–13시 신청 | 409 `ROOM_TIME_TAKEN` | 통과 | `reservations.create.test.js` |
+| V-6 | 같은 방 08–10시 `APPROVED` | 10–12시 신청 (끝과 시작이 맞닿음) | 201 (겹침으로 보지 않음) | 통과 | `reservations.create.test.js` |
 | V-7 | `CANCELLED` 예약 | 관리자가 승인 | 409 `INVALID_STATE_TRANSITION`, "'취소됨' 상태의 예약은 승인할 수 없습니다." | 통과 | `reservation-rules.test.js` |
 | V-8 | 5가지 행동 × 5가지 상태 | 모든 조합 시도 | 상태 전이표에 있는 조합만 허용, 나머지 거절 | 통과 (25개 조합) | `reservation-rules.test.js` |
 | V-9 | 이미 시작된 `APPROVED` 예약 | 학생이 취소 | 409 `ALREADY_STARTED` | 통과 | `reservations.cancel.test.js` |
@@ -133,6 +133,6 @@ npm run test:coverage    # 커버리지 포함
 ### 알려진 제한사항
 
 - **단일 서버 프로세스 전제**: SQLite 한 파일과 한 프로세스(pm2 `instances: 1`)에서 트랜잭션으로 일관성을 지킨다. 여러 서버로 늘리려면 PostgreSQL 같은 DB 서버와 행 잠금이 필요하다. (그래도 DB의 부분 유니크 인덱스는 같은 신청이 중복 저장되는 것을 막는다.)
-- **운영 시간 표시**: 시간표 화면은 08:00~22:00만 보여준다. 서버 규칙에는 운영 시간 제한이 없어서, API로는 다른 시간도 신청할 수 있다.
+- **운영 시간 표시**: 시간표 화면은 08:00–22:00만 보여준다. 서버 규칙에는 운영 시간 제한이 없어서, API로는 다른 시간도 신청할 수 있다.
 - **HTTP**: JCloud 포트 포워딩 주소가 HTTP라서 쿠키에 `Secure` 옵션을 쓰지 않았다. HTTPS 환경에서는 켜야 한다.
 - **비밀번호 찾기·알림 없음**: 범위 밖으로 정했다 (`docs/01-topic.md`).
