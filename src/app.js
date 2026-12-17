@@ -7,12 +7,18 @@ const { SqliteSessionStore, ONE_DAY_MS } = require('./db/session-store');
 const { loadUser } = require('./middlewares/auth');
 const { securityHeaders } = require('./middlewares/security-headers');
 const { createLoginLimiter } = require('./middlewares/login-limiter');
+const { createRequestLogger } = require('./middlewares/request-logger');
 const { apiNotFound, errorHandler } = require('./middlewares/error-handler');
 const authRouter = require('./routes/auth');
 const roomsRouter = require('./routes/rooms');
 const reservationsRouter = require('./routes/reservations');
 
-function createApp({ db, loginLimiter = createLoginLimiter() }) {
+// logRequest: API 요청 기록 함수. 테스트에서는 출력이 섞이지 않게 기본으로 끈다.
+function createApp({
+  db,
+  loginLimiter = createLoginLimiter(),
+  logRequest = config.env === 'test' ? null : console.log,
+}) {
   const app = express();
   app.locals.db = db;
   app.locals.loginLimiter = loginLimiter; // 로그인 연속 실패 제한
@@ -21,6 +27,7 @@ function createApp({ db, loginLimiter = createLoginLimiter() }) {
 
   app.disable('x-powered-by'); // 서버 종류(Express)를 응답 헤더로 알리지 않는다
   app.use(securityHeaders);
+  if (logRequest) app.use(createRequestLogger(logRequest));
   app.use(express.json({ limit: '100kb' }));
   app.use(
     session({
