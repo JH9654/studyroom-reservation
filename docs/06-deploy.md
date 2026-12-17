@@ -75,7 +75,7 @@ pm2 startup        # 출력되는 sudo 명령을 그대로 한 번 실행 → �
 ### 4. 확인
 
 ```bash
-curl http://localhost:3000/api/health     # {"ok":true}
+curl http://localhost:3000/api/health     # {"ok":true,"db":"ok","uptimeSec":...}  DB 오류면 503
 pm2 status                                 # studyroom 이 online
 pm2 logs studyroom --lines 50              # 오류 로그 확인
 ```
