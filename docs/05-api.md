@@ -95,7 +95,7 @@
 | `INVALID_TIME_RANGE` | 400 | 종료 ≤ 시작 | R1-2 |
 | `DURATION_TOO_LONG` | 400 | 3시간 초과 | R1-3 |
 | `START_IN_PAST` | 400 | 지난 시각 | R1-4 |
-| `TOO_FAR_AHEAD` | 400 | 지난 시각 | R1-8 |
+| `TOO_FAR_AHEAD` | 400 | 30일 뒤보다 먼 날짜 | R1-8 |
 | `ROOM_INACTIVE` | 409 | 비활성화된 방 | R1-5, R2 |
 | `OVER_CAPACITY` | 409 | 정원 초과 | R1-5, R6 |
 | `ROOM_TIME_TAKEN` | 409 | 같은 방 승인 예약과 시간 겹침 | R1-6, R2 |
