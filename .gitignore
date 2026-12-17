@@ -27,3 +27,4 @@ Thumbs.db
 .idea/
 docs/report.html
 *.local.md
+data/backups/
