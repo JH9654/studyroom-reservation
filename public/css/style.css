@@ -195,3 +195,7 @@ button:focus-visible, a:focus-visible, .list-item:focus-visible {
   outline: 3px solid #9db4f2;
   outline-offset: 2px;
 }
+
+/* 날짜 선택: 전날 · 날짜 · 다음 날 */
+.date-nav { display: flex; align-items: center; gap: 6px; }
+.date-nav .btn-sm { padding: 6px 10px; font-size: 16px; line-height: 1; }

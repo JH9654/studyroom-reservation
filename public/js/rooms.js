@@ -129,7 +129,23 @@
     updateEndPreview();
   });
 
-  el.date.addEventListener('change', renderTimeline);
+  el.date.addEventListener('change', () => {
+    updateDateButtons();
+    renderTimeline();
+  });
+
+  // 전날·다음 날 버튼: 신청 가능 범위(min~max) 밖으로는 이동하지 않는다
+  function updateDateButtons() {
+    document.getElementById('date-prev').disabled = el.date.value <= el.date.min;
+    document.getElementById('date-next').disabled = el.date.value >= el.date.max;
+  }
+  function moveDate(days) {
+    el.date.value = addMinutes(`${el.date.value}T00:00`, days * 24 * 60).slice(0, 10);
+    el.date.dispatchEvent(new Event('change'));
+  }
+  document.getElementById('date-prev').addEventListener('click', () => moveDate(-1));
+  document.getElementById('date-next').addEventListener('click', () => moveDate(1));
+  updateDateButtons();
   el.start.addEventListener('change', updateEndPreview);
   el.duration.addEventListener('change', updateEndPreview);
 
