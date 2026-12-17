@@ -13,13 +13,15 @@ const reservationsRouter = require('./routes/reservations');
 function createApp({ db }) {
   const app = express();
   app.locals.db = db;
+  // server.js 에서 만료 세션을 주기적으로 정리할 수 있도록 노출한다.
+  app.locals.sessionStore = new SqliteSessionStore(db);
 
   app.use(express.json({ limit: '100kb' }));
   app.use(
     session({
       name: 'sid',
       secret: config.sessionSecret,
-      store: new SqliteSessionStore(db),
+      store: app.locals.sessionStore,
       resave: false,
       saveUninitialized: false, // 로그인 전에는 세션을 만들지 않는다
       cookie: {

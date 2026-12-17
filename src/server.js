@@ -11,6 +11,14 @@ if (applied.length > 0) console.log(`[server] 마이그레이션 적용: ${appli
 
 const app = createApp({ db });
 
+// 만료된 로그인 세션 정리: 시작할 때 한 번, 이후 1시간마다
+function clearExpiredSessions() {
+  const removed = app.locals.sessionStore.clearExpired();
+  if (removed > 0) console.log(`[server] 만료 세션 ${removed}개 정리`);
+}
+clearExpiredSessions();
+setInterval(clearExpiredSessions, 60 * 60 * 1000).unref();
+
 // 0.0.0.0 으로 열어야 같은 컴퓨터(localhost)뿐 아니라 외부에서도 접속할 수 있다.
 const server = app.listen(config.port, '0.0.0.0', () => {
   console.log(`[server] http://localhost:${config.port} (${config.env})`);
