@@ -30,6 +30,7 @@
 - [ERD](docs/04-erd.md)
 - [API 명세](docs/05-api.md)
 - [JCloud 배포](docs/06-deploy.md)
+- [테스트 시나리오와 결과](docs/07-test-scenarios.md)
 
 ## 설치·실행
 
