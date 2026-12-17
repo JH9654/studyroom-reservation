@@ -129,5 +129,7 @@ GitHub에 push 하면 GitHub Actions 가 Node.js 22·24 에서 린트와 테스�
 | `tests/security-headers.test.js` | CSP 등 보안 헤더, 서버 종류 숨김 |
 | `tests/session-store.test.js` | DB 세션 저장소 (만료, 갱신, 정리) |
 | `tests/health.test.js` | 상태 확인 API, DB 오류 시 503 |
+| `tests/request-logger.test.js` | API 요청 기록 (사용자 ID, 비밀번호 미기록, 화면 파일 제외) |
+| `tests/static.test.js` | 화면 파일·아이콘 제공, 없는 화면 주소 404 안내 페이지 |
 | `tests/error-handler.test.js` | 공통 에러 응답 형식 (409·500·400·413·404) |
 | `tests/validate.test.js`, `tests/time.test.js`, `tests/config.test.js` | 입력값 검사, 한국 시간 계산, 환경변수 설정 (단위 테스트) |
