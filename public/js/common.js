@@ -138,6 +138,12 @@ async function initPage({ role } = {}) {
   try {
     ({ user } = await api('/auth/me'));
   } catch (err) {
+    // 로그인이 안 된 경우(401)에만 로그인 화면으로 보낸다.
+    // 네트워크·서버 오류까지 로그아웃처럼 처리하면 사용자가 이유를 알 수 없다.
+    if (err.status !== 401) {
+      toast(err.message, 'error');
+      throw err;
+    }
     window.location.href = '/';
     return new Promise(() => {}); // 이동하는 동안 이후 코드를 실행하지 않음
   }
