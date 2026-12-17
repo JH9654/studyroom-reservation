@@ -91,7 +91,22 @@ cd ~/studyroom-reservation
 bash scripts/deploy.sh
 ```
 
-`git pull` → 의존성 설치 → 마이그레이션 → pm2 재시작 → 상태 확인을 순서대로 실행한다. 기존 DB 데이터는 유지된다.
+`git pull` → 의존성 설치 → **DB 백업** → 마이그레이션 → pm2 재시작 → 상태 확인을 순서대로 실행한다. 기존 DB 데이터는 유지된다.
+
+## DB 백업과 복구
+
+```bash
+npm run db:backup        # data/backups/app-YYYYMMDD-HHmmss.db (최근 7개 유지, BACKUP_KEEP 로 변경)
+```
+
+배포할 때마다 자동으로 백업된다. 복구는 서버를 멈추고 백업 파일을 DB 위치로 복사한다.
+
+```bash
+pm2 stop studyroom
+cp data/backups/app-20261217-120000.db data/app.db
+rm -f data/app.db-wal data/app.db-shm
+pm2 start studyroom
+```
 
 ## 자주 생기는 문제
 
