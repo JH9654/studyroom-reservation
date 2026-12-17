@@ -10,7 +10,8 @@
     "db:seed": "node scripts/seed.js",
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage --collectCoverageFrom=src/**/*.js --collectCoverageFrom=!src/server.js",
-    "report": "node scripts/build-report.js"
+    "report": "node scripts/build-report.js",
+    "lint": "eslint ."
   },
   "jest": {
     "testEnvironment": "node",
@@ -31,6 +32,9 @@
     "express-session": "^1.19.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "jest": "^30.5.2",
     "marked": "^18.4.2",
     "supertest": "^7.3.2"
