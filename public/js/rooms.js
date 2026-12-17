@@ -39,8 +39,9 @@
     const end = endAt();
     el.endPreview.value = end.slice(0, 10) === el.date.value ? end.slice(11) : `다음 날 ${end.slice(11)}`;
     el.timeline.querySelectorAll('.slot').forEach((slot) => {
-      slot.classList.toggle('selected', slot.dataset.time >= el.start.value
-        && `${el.date.value}T${slot.dataset.time}` < end);
+      const inRange = slot.dataset.time >= el.start.value && `${el.date.value}T${slot.dataset.time}` < end;
+      slot.classList.toggle('selected', inRange);
+      slot.setAttribute('aria-pressed', String(inRange)); // 선택된 칸을 화면 낭독기에도 알린다
     });
   }
 
@@ -82,6 +83,7 @@
       const past = t <= now;
       slots.push(`
         <button type="button" class="slot ${state} ${past ? 'past' : ''}" data-time="${t.slice(11)}"
+          aria-label="${t.slice(11)} ${past ? '지난 시간' : label}"
           ${past || state === 'taken' || state === 'mine' ? 'disabled' : ''}>
           ${t.slice(11)}<span class="slot-state">${past ? '지난 시간' : label}</span>
         </button>`);

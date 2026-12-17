@@ -61,6 +61,8 @@ function statusBadge(status) {
 /* ---------- 메시지 ---------- */
 function showMessage(el, text, type = 'error') {
   el.className = `msg msg-${type}`;
+  // 화면 낭독기가 바로 읽도록: 오류는 alert, 안내는 status
+  el.setAttribute('role', type === 'error' ? 'alert' : 'status');
   el.textContent = text;
   el.hidden = false;
 }
@@ -76,6 +78,8 @@ function toast(text, type = 'info') {
   if (!el) {
     el = document.createElement('div');
     el.id = 'toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
     document.body.appendChild(el);
   }
   el.className = `toast ${type === 'error' ? 'error' : ''}`;
