@@ -95,3 +95,30 @@ describe('optionalInt', () => {
     expectValidationError(() => optionalInt({ n: 'x' }, 'n', '인원'));
   });
 });
+
+describe('requireEmail', () => {
+  test('소문자로 통일하고 공백을 제거한다', () => {
+    expect(requireEmail({ email: '  Student1@Example.COM ' })).toBe('student1@example.com');
+  });
+
+  test.each(['student', 'a@b', '@example.com', 'a b@example.com', 'a@@example.com'])(
+    '형식 오류: %s',
+    (email) => {
+      expectValidationError(() => requireEmail({ email }), '이메일 형식');
+    },
+  );
+
+  test('100자를 넘으면 오류', () => {
+    expectValidationError(() => requireEmail({ email: `${'a'.repeat(95)}@x.com` }), '100자 이하');
+  });
+});
+
+describe('parseId', () => {
+  test('양의 정수 문자열을 숫자로 바꾼다', () => {
+    expect(parseId('12')).toBe(12);
+  });
+
+  test.each(['0', '-1', '1.5', 'abc', ''])('잘못된 ID: "%s"', (raw) => {
+    expectValidationError(() => parseId(raw, '예약 ID'), '예약 ID가 올바르지 않습니다.');
+  });
+});
