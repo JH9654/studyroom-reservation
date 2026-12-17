@@ -1,5 +1,7 @@
 # 학과 스터디룸 예약 서비스
 
+[![CI](https://github.com/JH9654/studyroom-reservation/actions/workflows/ci.yml/badge.svg)](https://github.com/JH9654/studyroom-reservation/actions/workflows/ci.yml)
+
 학생이 학과 스터디룸을 시간 단위로 예약 신청하고, 관리자가 신청을 승인·거절한 뒤 이용 완료를 확인하는 웹서비스입니다.
 
 > 웹서비스설계 Term Project (2026-2)
