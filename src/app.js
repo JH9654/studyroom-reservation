@@ -54,6 +54,9 @@ function createApp({ db, loginLimiter = createLoginLimiter() }) {
   app.use('/api/reservations', reservationsRouter);
   app.use('/api', apiNotFound);
 
+  // 일부 브라우저는 link 태그와 상관없이 /favicon.ico 를 요청하므로 같은 아이콘을 돌려준다
+  app.get('/favicon.ico', (req, res) => res.type('image/svg+xml').sendFile(path.join(__dirname, '..', 'public', 'favicon.svg')));
+
   // 화면 파일 (public 폴더)
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
