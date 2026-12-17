@@ -51,12 +51,13 @@
       return;
     }
     el.list.innerHTML = rooms.map((room) => `
-      <div class="list-item room-card ${selected && selected.id === room.id ? 'selected' : ''}" data-id="${room.id}">
-        <div>
-          <div class="title">${escapeHtml(room.name)}</div>
-          <div class="muted">${escapeHtml(room.location)} · 최대 ${room.capacity}명</div>
-        </div>
-      </div>`).join('');
+      <button type="button" class="list-item room-card ${selected && selected.id === room.id ? 'selected' : ''}"
+        data-id="${room.id}" aria-pressed="${Boolean(selected && selected.id === room.id)}">
+        <span>
+          <span class="title">${escapeHtml(room.name)}</span>
+          <span class="muted">${escapeHtml(room.location)} · 최대 ${room.capacity}명</span>
+        </span>
+      </button>`).join('');
   }
 
   async function renderTimeline() {
@@ -112,7 +113,10 @@
 
   el.list.addEventListener('click', (event) => {
     const card = event.target.closest('.room-card');
-    if (card) selectRoom(Number(card.dataset.id));
+    if (!card) return;
+    selectRoom(Number(card.dataset.id));
+    // 목록을 다시 그리면 포커스가 사라지므로, 키보드 사용자를 위해 고른 카드로 돌려놓는다
+    el.list.querySelector(`.room-card[data-id="${card.dataset.id}"]`).focus();
   });
 
   el.timeline.addEventListener('click', (event) => {
