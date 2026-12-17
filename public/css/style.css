@@ -186,3 +186,9 @@ dialog::backdrop { background: rgba(15, 20, 30, 0.45); }
 .w-170 { width: 170px; }
 .w-200 { width: 200px; }
 .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* 키보드로 이동할 때 현재 위치가 보이도록 (마우스 클릭에는 표시하지 않음) */
+button:focus-visible, a:focus-visible, .list-item:focus-visible {
+  outline: 3px solid #9db4f2;
+  outline-offset: 2px;
+}
