@@ -4,11 +4,11 @@
 
 | 항목 | 내용 |
 |---|---|
-| 이름 / 학번 | (이름) / 202212941 |
+| 이름 / 학번 | 박준호 / 202212941 |
 | 진행 | 개인 |
 | GitHub | https://github.com/JH9654/studyroom-reservation |
 | 서비스 주소 (JCloud) | http://s.jedutools.io:44199 |
-| 제출 기준 커밋 | (최종 커밋 SHA) |
+| 제출 기준 커밋 | LMS 제출란에 기재 (main 브랜치 최종 커밋) |
 
 ---
 
