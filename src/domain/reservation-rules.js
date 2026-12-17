@@ -1,7 +1,7 @@
 // 예약 업무 규칙 중 DB 없이 판단할 수 있는 부분 (상태 전이, 시간 규칙).
 // 순수 함수로 분리해 단위 테스트로 직접 검증한다.
 const { badRequest, conflict } = require('../errors');
-const { isValidDateTime, diffMinutes } = require('../utils/time');
+const { isValidDateTime, diffMinutes, addMinutes } = require('../utils/time');
 
 const STATUS_LABEL = {
   PENDING: '승인 대기',
@@ -40,6 +40,7 @@ function assertTransition(action, current) {
 
 const SLOT_MINUTES = 30; // R1-2: 30분 단위
 const MAX_MINUTES = 180; // R1-3: 최대 3시간
+const MAX_DAYS_AHEAD = 30; // R1-8: 오늘부터 30일 뒤 날짜까지 신청 가능
 
 /** R1-2 ~ R1-4: 예약 시간 검사 */
 function validateTimeRange(startAt, endAt, now) {
@@ -60,6 +61,11 @@ function validateTimeRange(startAt, endAt, now) {
   if (startAt <= now) {
     throw badRequest('START_IN_PAST', '이미 지난 시각은 예약할 수 없습니다.');
   }
+  // 날짜 단위로 비교: 오늘이 12/17 이면 1/16 하루 종일까지 가능
+  const lastDate = addMinutes(now, MAX_DAYS_AHEAD * 24 * 60).slice(0, 10);
+  if (startAt.slice(0, 10) > lastDate) {
+    throw badRequest('TOO_FAR_AHEAD', `예약은 오늘부터 ${MAX_DAYS_AHEAD}일 뒤(${lastDate})까지만 신청할 수 있습니다.`);
+  }
 }
 
 /** 두 구간이 겹치는지. 끝과 시작이 맞닿는 것(10~12, 12~13)은 겹치지 않는다. */
@@ -75,6 +81,7 @@ module.exports = {
   SLOT_MINUTES,
   MAX_MINUTES,
   assertTransition,
+  MAX_DAYS_AHEAD,
   validateTimeRange,
   isOverlap,
 };

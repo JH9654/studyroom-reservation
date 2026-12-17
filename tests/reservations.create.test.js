@@ -60,6 +60,7 @@ describe('POST /api/reservations (R1)', () => {
     ['종료 < 시작 (R1-2)', { endAt: dayAt(1, '09:00') }, 400, 'INVALID_TIME_RANGE'],
     ['3시간 초과 (R1-3)', { endAt: dayAt(1, '13:30') }, 400, 'DURATION_TOO_LONG'],
     ['과거 시각 (R1-4)', { startAt: dayAt(-1, '10:00'), endAt: dayAt(-1, '11:00') }, 400, 'START_IN_PAST'],
+    ['31일 뒤 (R1-8)', { startAt: dayAt(31, '10:00'), endAt: dayAt(31, '11:00') }, 400, 'TOO_FAR_AHEAD'],
     ['정원 초과 (R1-5)', { headcount: 7 }, 409, 'OVER_CAPACITY'],
     ['없는 방', { roomId: 999 }, 404, 'ROOM_NOT_FOUND'],
   ])('%s → %i %s, 저장되지 않음', async (_label, over, status, code) => {

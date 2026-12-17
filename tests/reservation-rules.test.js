@@ -53,6 +53,11 @@ describe('시간 규칙 (R1-2 ~ R1-4)', () => {
     expect(codeOf(() => validateTimeRange('2026-12-17T23:30', '2026-12-18T00:30', now))).toBeNull();
   });
 
+  test('R1-8: 30일 뒤 날짜는 하루 종일 신청 가능 (경계값)', () => {
+    expect(codeOf(() => validateTimeRange('2027-01-15T21:00', '2027-01-15T22:00', now))).toBeNull();
+    expect(codeOf(() => validateTimeRange('2027-01-15T23:30', '2027-01-16T00:30', now))).toBeNull();
+  });
+
   test.each([
     ['형식 오류', '2026-12-17 10:00', '2026-12-17T11:00', 'INVALID_TIME_FORMAT'],
     ['없는 시각', '2026-12-17T25:00', '2026-12-17T26:00', 'INVALID_TIME_FORMAT'],
@@ -62,6 +67,7 @@ describe('시간 규칙 (R1-2 ~ R1-4)', () => {
     ['3시간 초과', '2026-12-17T10:00', '2026-12-17T13:30', 'DURATION_TOO_LONG'],
     ['과거 시각', '2026-12-16T14:00', '2026-12-16T15:00', 'START_IN_PAST'],
     ['지금 시작', '2026-12-16T15:00', '2026-12-16T16:00', 'START_IN_PAST'],
+    ['31일 뒤', '2027-01-16T10:00', '2027-01-16T11:00', 'TOO_FAR_AHEAD'],
   ])('%s → %s', (_label, start, end, code) => {
     expect(codeOf(() => validateTimeRange(start, end, now))).toBe(code);
   });
