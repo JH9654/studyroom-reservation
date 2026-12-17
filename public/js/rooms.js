@@ -112,6 +112,13 @@
     hideMessage(el.msg);
     renderRoomList();
     renderTimeline();
+    saveToUrl();
+  }
+
+  // 고른 방·날짜를 주소에 남겨, 새로고침하거나 주소를 공유해도 같은 화면이 열리게 한다
+  function saveToUrl() {
+    const params = new URLSearchParams({ room: selected.id, date: el.date.value });
+    window.history.replaceState(null, '', `?${params}`);
   }
 
   el.list.addEventListener('click', (event) => {
@@ -132,6 +139,7 @@
   el.date.addEventListener('change', () => {
     updateDateButtons();
     renderTimeline();
+    if (selected) saveToUrl();
   });
 
   // 전날·다음 날 버튼: 신청 가능 범위(min~max) 밖으로는 이동하지 않는다
@@ -180,8 +188,15 @@
 
   try {
     ({ rooms } = await api('/rooms'));
+    const params = new URLSearchParams(window.location.search);
+    const wantedDate = params.get('date');
+    if (wantedDate && wantedDate >= el.date.min && wantedDate <= el.date.max) {
+      el.date.value = wantedDate;
+      updateDateButtons();
+    }
+    const wanted = rooms.find((r) => r.id === Number(params.get('room')));
     renderRoomList();
-    if (rooms.length > 0) selectRoom(rooms[0].id);
+    if (rooms.length > 0) selectRoom((wanted || rooms[0]).id);
   } catch (err) {
     el.list.innerHTML = `<div class="msg msg-error">${escapeHtml(err.message)}</div>`;
   }
