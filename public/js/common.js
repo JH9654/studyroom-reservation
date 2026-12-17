@@ -116,9 +116,11 @@ function renderNav(user) {
       </nav>
       <div class="nav-user">
         <span>${escapeHtml(user.name)} <span class="muted">(${user.role === 'ADMIN' ? '관리자' : '학생'})</span></span>
+        <button type="button" class="btn-sm" id="password-btn">비밀번호 변경</button>
         <button type="button" class="btn-sm" id="logout-btn">로그아웃</button>
       </div>
     </div>`;
+  document.getElementById('password-btn').addEventListener('click', openPasswordDialog);
   document.getElementById('logout-btn').addEventListener('click', async () => {
     try {
       await api('/auth/logout', { method: 'POST' });
@@ -126,6 +128,66 @@ function renderNav(user) {
       window.location.href = '/';
     }
   });
+}
+
+/* ---------- 비밀번호 변경 ---------- */
+
+/** 모든 화면에서 쓰도록 대화상자를 처음 열 때 만든다. */
+function openPasswordDialog() {
+  let dialog = document.getElementById('password-dialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'password-dialog';
+    dialog.innerHTML = `
+      <form id="password-form" novalidate>
+        <h2>비밀번호 변경</h2>
+        <p class="muted">변경하면 다른 기기의 로그인은 해제됩니다.</p>
+        <div class="field">
+          <label for="pw-current">현재 비밀번호</label>
+          <input id="pw-current" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="pw-new">새 비밀번호 (8자 이상)</label>
+          <input id="pw-new" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+        </div>
+        <div class="field">
+          <label for="pw-confirm">새 비밀번호 확인</label>
+          <input id="pw-confirm" type="password" autocomplete="new-password" required>
+        </div>
+        <div id="pw-msg" hidden></div>
+        <div class="dialog-actions">
+          <button type="button" data-close>닫기</button>
+          <button type="submit" class="btn-primary">변경</button>
+        </div>
+      </form>`;
+    document.body.appendChild(dialog);
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+
+    const form = dialog.querySelector('form');
+    const msg = dialog.querySelector('#pw-msg');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const currentPassword = form.querySelector('#pw-current').value;
+      const newPassword = form.querySelector('#pw-new').value;
+      // 확인 입력은 화면에서만 검사한다 (서버는 길이·현재 비밀번호를 다시 검사)
+      if (newPassword !== form.querySelector('#pw-confirm').value) {
+        showMessage(msg, '새 비밀번호와 확인 입력이 다릅니다.');
+        return;
+      }
+      await withBusy(form.querySelector('[type=submit]'), async () => {
+        try {
+          await api('/auth/password', { method: 'PATCH', body: { currentPassword, newPassword } });
+          dialog.close();
+          toast('비밀번호를 변경했습니다.');
+        } catch (err) {
+          showMessage(msg, err.message);
+        }
+      });
+    });
+  }
+  dialog.querySelector('form').reset();
+  hideMessage(dialog.querySelector('#pw-msg'));
+  dialog.showModal();
 }
 
 /**
