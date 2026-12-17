@@ -3,6 +3,7 @@ const express = require('express');
 const { requireString, requireEmail } = require('../utils/validate');
 const { requireLogin } = require('../middlewares/auth');
 const { signup, login } = require('../services/user-service');
+const { limiterKey } = require('../middlewares/login-limiter');
 
 const router = express.Router();
 
@@ -33,7 +34,18 @@ router.post('/login', async (req, res) => {
   const email = requireEmail(req.body);
   const password = requireString(req.body, 'password', '비밀번호', { trim: false, max: 72 });
 
-  const user = await login(req.app.locals.db, { email, password });
+  const { loginLimiter } = req.app.locals;
+  const key = limiterKey(req, email);
+  loginLimiter.check(key); // 연속 실패로 막힌 상태면 429
+
+  let user;
+  try {
+    user = await login(req.app.locals.db, { email, password });
+  } catch (err) {
+    if (err.code === 'INVALID_CREDENTIALS') loginLimiter.fail(key);
+    throw err;
+  }
+  loginLimiter.succeed(key);
   await startSession(req, user.id);
   res.json({ user });
 });

@@ -6,14 +6,16 @@ const config = require('./config');
 const { SqliteSessionStore, ONE_DAY_MS } = require('./db/session-store');
 const { loadUser } = require('./middlewares/auth');
 const { securityHeaders } = require('./middlewares/security-headers');
+const { createLoginLimiter } = require('./middlewares/login-limiter');
 const { apiNotFound, errorHandler } = require('./middlewares/error-handler');
 const authRouter = require('./routes/auth');
 const roomsRouter = require('./routes/rooms');
 const reservationsRouter = require('./routes/reservations');
 
-function createApp({ db }) {
+function createApp({ db, loginLimiter = createLoginLimiter() }) {
   const app = express();
   app.locals.db = db;
+  app.locals.loginLimiter = loginLimiter; // 로그인 연속 실패 제한
   // server.js 에서 만료 세션을 주기적으로 정리할 수 있도록 노출한다.
   app.locals.sessionStore = new SqliteSessionStore(db);
 
