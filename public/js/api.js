@@ -16,14 +16,15 @@ async function api(path, { method = 'GET', body } = {}) {
       headers: body ? { 'Content-Type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : undefined,
     });
-  } catch (err) {
+  } catch {
     throw new ApiError(0, 'NETWORK_ERROR', '서버에 연결할 수 없습니다. 네트워크를 확인해주세요.');
   }
 
-  let data = null;
+  // 본문이 JSON 이 아니면(예: 프록시 오류 페이지) null 로 둔다
+  let data;
   try {
     data = await res.json();
-  } catch (err) {
+  } catch {
     data = null;
   }
 
