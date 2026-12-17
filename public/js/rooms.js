@@ -24,7 +24,10 @@
   let rooms = [];
   let selected = null;
 
+  // 서버 규칙 R1-8 과 같은 범위: 오늘 ~ 30일 뒤 (서버가 다시 검사한다)
+  const MAX_DAYS_AHEAD = 30;
   el.date.min = todayKst();
+  el.date.max = addMinutes(`${todayKst()}T00:00`, MAX_DAYS_AHEAD * 24 * 60).slice(0, 10);
   el.date.value = todayKst();
 
   // 시작 시각 선택지 (30분 단위)
