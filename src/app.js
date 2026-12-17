@@ -38,8 +38,16 @@ function createApp({ db, loginLimiter = createLoginLimiter() }) {
   );
   app.use(loadUser);
 
-  // 배포 후 서버가 살아 있는지 확인하는 용도
-  app.get('/api/health', (req, res) => res.json({ ok: true }));
+  // 배포 후 서버가 살아 있는지 확인하는 용도. DB 응답까지 확인한다.
+  // 실패하면 503 이라 deploy.sh 의 curl -f 가 배포 실패로 알려준다.
+  app.get('/api/health', (req, res) => {
+    try {
+      db.prepare('SELECT 1').get();
+    } catch {
+      return res.status(503).json({ ok: false, db: 'error' });
+    }
+    return res.json({ ok: true, db: 'ok', uptimeSec: Math.round(process.uptime()) });
+  });
 
   app.use('/api/auth', authRouter);
   app.use('/api/rooms', roomsRouter);
