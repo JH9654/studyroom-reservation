@@ -20,7 +20,7 @@ window.AdminRooms = (function adminRooms() {
           <td>${escapeHtml(room.location)}</td>
           <td>${room.capacity}명</td>
           <td>${room.isActive ? '<span class="badge badge-approved">운영 중</span>' : '<span class="badge badge-inactive">비활성</span>'}</td>
-          <td class="actions" style="text-align:right">
+          <td class="actions text-right">
             <button class="btn-sm" data-action="edit" data-id="${room.id}">수정</button>
             ${room.isActive
               ? `<button class="btn-sm btn-danger" data-action="deactivate" data-id="${room.id}">비활성화</button>`

@@ -174,3 +174,14 @@ dialog::backdrop { background: rgba(15, 20, 30, 0.45); }
 /* ---------- 로그인 ---------- */
 .auth-wrap { max-width: 432px; margin: 60px auto; padding: 0 16px; } /* 휴대폰 화면에서 좌우 여백 */
 .auth-wrap .card { padding: 28px; }
+
+/* 보조 클래스: HTML 의 style 속성을 대신한다 (보안 정책 CSP 에서 인라인 스타일 금지) */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.m-0 { margin: 0; }
+.space-between { justify-content: space-between; }
+.filter-bar { margin-bottom: 14px; }
+.w-160 { width: 160px; }
+.w-170 { width: 170px; }
+.w-200 { width: 200px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
