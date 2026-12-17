@@ -71,6 +71,7 @@ SQLite를 사용하므로 별도 DB 서버 설치가 필요 없습니다. DB 파
 ```bash
 npm run db:init   # 테이블 생성 (src/db/migrations/*.sql 을 순서대로 한 번씩 적용)
 npm run db:seed   # 예시 데이터 입력 (기존 데이터는 모두 지우고 다시 만듦)
+npm run db:backup # DB 백업 → data/backups/ (최근 7개 유지)
 ```
 
 `db:seed` 실행 전 `.env`에 `SEED_ADMIN_PASSWORD`, `SEED_STUDENT_PASSWORD`를 설정해야 합니다.
@@ -99,8 +100,12 @@ bash scripts/deploy.sh          # 이후 코드 업데이트 (pull → 설치 �
 ## 테스트 실행
 
 ```bash
-npm test
+npm test               # 전체 테스트
+npm run test:coverage  # 커버리지 포함
+npm run lint           # ESLint 코드 검사
 ```
+
+GitHub에 push 하면 GitHub Actions 가 Node.js 22·24 에서 린트와 테스트를 자동으로 실행합니다 (`.github/workflows/ci.yml`).
 
 테스트는 실제 DB 파일을 건드리지 않고, 테스트마다 새 메모리 DB(`:memory:`)를 만들어 실행합니다.
 
@@ -117,3 +122,10 @@ npm test
 | `tests/reservations.approve.test.js` | 관리자만 승인, 겹치는 신청 자동 거절, **자동 거절 중 실패 시 승인까지 롤백** |
 | `tests/reservations.reject-complete.test.js` | 거절 사유 필수, 이용 완료 조건, 완료 후 변경 불가 |
 | `tests/reservations.view-update.test.js` | 내 예약·전체 목록 권한, 상세 접근 제한, 승인 대기 중에만 수정 |
+| `tests/auth.password.test.js` | 비밀번호 변경, 현재 비밀번호 확인, **다른 기기 로그인 해제** |
+| `tests/login-limiter.test.js` | 로그인 연속 실패 제한 (429), 기간 만료·성공 시 초기화 |
+| `tests/security-headers.test.js` | CSP 등 보안 헤더, 서버 종류 숨김 |
+| `tests/session-store.test.js` | DB 세션 저장소 (만료, 갱신, 정리) |
+| `tests/health.test.js` | 상태 확인 API, DB 오류 시 503 |
+| `tests/error-handler.test.js` | 공통 에러 응답 형식 (409·500·400·413·404) |
+| `tests/validate.test.js`, `tests/time.test.js`, `tests/config.test.js` | 입력값 검사, 한국 시간 계산, 환경변수 설정 (단위 테스트) |
